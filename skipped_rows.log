@@ -1,0 +1,16 @@
+=======================================================
+  SKIPPED ROWS REPORT — 4 row(s) skipped
+=======================================================
+
+  Row   3: Missing quantity
+          Data -> {'order_id': '2', 'customer_id': '101', 'product': 'Laptop', 'quantity': '', 'price': '50000'}
+
+  Row   5: Non-numeric value > invalid literal for int() with base 10: 'ab'
+          Data -> {'order_id': '4', 'customer_id': '103', 'product': 'Keyboard', 'quantity': 'ab', 'price': '500'}
+
+  Row   6: Missing customer_id
+          Data -> {'order_id': '5', 'customer_id': '', 'product': 'Monitor', 'quantity': '4', 'price': '30000'}
+
+  Row   8: Non-numeric value > could not convert string to float: 'N/A'
+          Data -> {'order_id': '7', 'customer_id': '106', 'product': 'Laptop', 'quantity': '4', 'price': 'N/A'}
+

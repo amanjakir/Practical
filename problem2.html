@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <title>Job Application</title>
+</head>
+<body>
+
+<h1>Job Application Form</h1>
+
+<form novalidate aria-label="Job application form" onsubmit="handleSubmit(event)">
+
+  <!-- SECTION 1 — PERSONAL INFO -->
+  <section aria-labelledby="personal-heading">
+    <h2 id="personal-heading">Personal Information</h2>
+
+    <label for="fname">First Name *</label><br/>
+    <input type="text" id="fname" name="fname" autocomplete="given-name" required aria-required="true" placeholder="Jane"/><br/><br/>
+
+    <label for="lname">Last Name *</label><br/>
+    <input type="text" id="lname" name="lname" autocomplete="family-name" required aria-required="true" placeholder="Smith"/><br/><br/>
+
+    <label for="email">Email *</label><br/>
+    <input type="email" id="email" name="email" autocomplete="email" required aria-required="true" placeholder="jane@email.com"/><br/><br/>
+
+    <label for="phone">Phone</label><br/>
+    <input type="tel" id="phone" name="phone" autocomplete="tel" placeholder="+1 555 000 0000"/><br/><br/>
+
+    <label for="city">City</label><br/>
+    <input type="text" id="city" name="city" autocomplete="address-level2" placeholder="San Francisco"/><br/><br/>
+  </section>
+
+  <hr/>
+
+  <!-- SECTION 2 — WORK EXPERIENCE -->
+  <section aria-labelledby="work-heading">
+    <h2 id="work-heading">Work Experience</h2>
+
+    <div id="exp-list" aria-live="polite" aria-label="Work experience entries">
+
+      <fieldset aria-label="Work experience entry 1">
+        <legend>Experience #1</legend>
+
+        <label>Job Title *</label><br/>
+        <input type="text" name="title[]" required aria-required="true" placeholder="Designer"/><br/><br/>
+
+        <label>Company *</label><br/>
+        <input type="text" name="company[]" required aria-required="true" placeholder="Acme Corp"/><br/><br/>
+
+        <label>Start Date</label><br/>
+        <input type="date" name="start[]"/><br/><br/>
+
+        <label>End Date</label><br/>
+        <input type="date" name="end[]"/><br/>
+        <input type="checkbox" id="current-1" onchange="toggleEnd(this)"/>
+        <label for="current-1">Currently work here</label><br/><br/>
+
+        <label>Responsibilities</label><br/>
+        <textarea name="resp[]" rows="3" cols="50" placeholder="Describe your role…"></textarea><br/><br/>
+
+        <button type="button" onclick="removeEntry(this)" aria-label="Remove entry 1">✕ Remove</button>
+      </fieldset>
+
+    </div>
+
+    <br/>
+    <button type="button" onclick="addEntry()" aria-label="Add another experience">+ Add Another Role</button>
+  </section>
+
+  <hr/>
+
+  <!-- SECTION 3 — EDUCATION -->
+  <section aria-labelledby="edu-heading">
+    <h2 id="edu-heading">Education</h2>
+
+    <label for="degree">Degree</label><br/>
+    <select id="degree" name="degree">
+      <option value="">Select…</option>
+      <option>High School / GED</option>
+      <option>Associate's</option>
+      <option>Bachelor's</option>
+      <option>Master's</option>
+      <option>PhD</option>
+    </select><br/><br/>
+
+    <label for="school">Institution</label><br/>
+    <input type="text" id="school" name="school" placeholder="University of California" autocomplete="organization"/><br/><br/>
+
+    <label for="grad-year">Graduation Year</label><br/>
+    <input type="text" id="grad-year" name="grad_year" placeholder="2020" maxlength="4" inputmode="numeric"/><br/><br/>
+  </section>
+
+  <hr/>
+
+  <!-- SECTION 4 — RESUME & COVER LETTER -->
+  <section aria-labelledby="docs-heading">
+    <h2 id="docs-heading">Resume &amp; Cover Letter</h2>
+
+    <label for="resume">Resume / CV * (PDF, DOC, DOCX — max 5MB)</label><br/>
+    <input type="file" id="resume" name="resume" accept=".pdf,.doc,.docx" required aria-required="true"/><br/><br/>
+
+    <label for="cover">Cover Letter</label><br/>
+    <textarea id="cover" name="cover" rows="6" cols="50" placeholder="Dear Hiring Team…"></textarea><br/><br/>
+
+    <input type="checkbox" id="consent" name="consent" required aria-required="true"/>
+    <label for="consent">I confirm all information is accurate *</label><br/><br/>
+  </section>
+
+  <hr/>
+
+  <button type="submit">Submit Application</button>
+
+</form>
+
+<script>
+  let count = 1;
+
+  function addEntry() {
+    count++;
+    const fieldset = document.createElement('fieldset');
+    fieldset.setAttribute('aria-label', `Work experience entry ${count}`);
+    fieldset.innerHTML = `
+      <legend>Experience #${count}</legend>
+
+      <label>Job Title *</label><br/>
+      <input type="text" name="title[]" required placeholder="Product Manager"/><br/><br/>
+
+      <label>Company *</label><br/>
+      <input type="text" name="company[]" required placeholder="Tech Inc."/><br/><br/>
+
+      <label>Start Date</label><br/>
+      <input type="date" name="start[]"/><br/><br/>
+
+      <label>End Date</label><br/>
+      <input type="date" name="end[]"/><br/>
+      <input type="checkbox" id="current-${count}" onchange="toggleEnd(this)"/>
+      <label for="current-${count}">Currently work here</label><br/><br/>
+
+      <label>Responsibilities</label><br/>
+      <textarea name="resp[]" rows="3" cols="50"></textarea><br/><br/>
+
+      <button type="button" onclick="removeEntry(this)"
+        aria-label="Remove entry ${count}">✕ Remove</button>
+    `;
+    document.getElementById('exp-list').appendChild(fieldset);
+    fieldset.querySelector('input[type="text"]').focus();
+  }
+
+  function removeEntry(btn) {
+    const list = document.getElementById('exp-list');
+    if (list.children.length <= 1) return;
+    btn.closest('fieldset').remove();
+  }
+
+  function toggleEnd(cb) {
+    const end = cb.closest('fieldset').querySelector('input[type="date"]:nth-of-type(2)');
+    end.disabled = cb.checked;
+    if (cb.checked) end.value = '';
+  }
+
+  function handleSubmit(e) {
+    e.preventDefault();
+    if (!document.getElementById('consent').checked) {
+      alert('Please agree to the terms before submitting.');
+      document.getElementById('consent').focus();
+      return;
+    }
+    alert('✅ Application submitted successfully!');
+  }
+</script>
+
+</body>
+</html>
